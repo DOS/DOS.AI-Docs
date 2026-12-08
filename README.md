@@ -7,9 +7,9 @@ DOS AI is an inference platform that lets you run leading open-source language m
 ## Why DOS AI?
 
 - **OpenAI-compatible** -- Swap your base URL and you're done. Works with the OpenAI Python SDK, Node.js SDK, LangChain, LlamaIndex, and any HTTP client.
-- **Smart routing** -- Use `dos-auto` to let our 15-dimension classifier pick the best model for each request automatically.
+- **Smart routing** -- Use `auto` to let our 15-dimension classifier pick the best model for each request automatically.
 - **Low latency** -- Models served on dedicated GPUs with optimized inference (vLLM). No cold starts, no queues.
-- **Pay-as-you-go** -- Only pay for the tokens you use. Every new account gets **$5 in free credits** to get started.
+- **Pay-as-you-go** -- Only pay for the tokens you use. Eligible new accounts may receive a one-time signup bonus (subject to anti-abuse checks) that covers DOS-provided models and BYOK platform fees; third-party paid models require a real-money top-up, an active paid subscription, or BYOK.
 - **Open-source models** -- Access the best open-source models without managing your own infrastructure.
 
 ## Quick start
@@ -25,7 +25,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="dos-auto",  # Smart routing picks the best model
+    model="auto",  # Smart routing picks the best model (or use "dos" for the DOS model)
     messages=[
         {"role": "user", "content": "Explain quantum computing in one paragraph."}
     ],
@@ -77,8 +77,8 @@ Safety and threat intelligence engine with AI detection capabilities.
 
 | Model ID | Base model | Context | Pricing |
 | --- | --- | --- | --- |
-| `dos-auto` | Smart routing (auto-select) | varies | varies |
-| `dos-ai` | Qwen3.5-35B-A3B | 128K | $0.15 / 1M tokens |
+| `auto` | Smart routing (auto-select) | varies | varies |
+| `dos` | Qwen3.5-35B-A3B | 128K | $0.15 / 1M tokens |
 | `llama-4-maverick` | Llama 4 Maverick 17B-128E | 1M | $0.17 / 1M input |
 | `llama-4-scout` | Llama 4 Scout 17B-16E | 640K | $0.11 / 1M input |
 | `deepseek-v3` | DeepSeek V3 | 128K | $0.25 / 1M tokens |
@@ -86,6 +86,8 @@ Safety and threat intelligence engine with AI detection capabilities.
 | `llama-3.1-8b` | Llama 3.1 8B | 128K | $0.05 / 1M tokens |
 
 More models are added regularly. Check the [catalog endpoint](https://api.dos.ai/v1/catalog) or the [dashboard](https://app.dos.ai/models) for the latest list.
+
+> **Note:** `auto` (smart router) and `dos` ([dos.ai/models/dos](https://dos.ai/models/dos)) are distinct model IDs. Backward-compatible aliases `dos-auto` (for `auto`) and `dos-ai` (for `dos`) remain supported.
 
 ## Links
 
