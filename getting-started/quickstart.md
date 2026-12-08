@@ -4,7 +4,7 @@ Go from zero to your first AI-generated response in under five minutes.
 
 ## 1. Create an account
 
-Sign up at [app.dos.ai](https://app.dos.ai). Every new account receives **$5 in free credits** -- no credit card required.
+Sign up at [app.dos.ai](https://app.dos.ai). Eligible new accounts may receive a one-time signup bonus (subject to anti-abuse checks) that applies to DOS-provided models (such as `dos` and simple/medium `auto` turns) and BYOK platform fees. Third-party paid models -- including complex `auto` routes to paid providers -- require a cash top-up, an active paid subscription, or BYOK.
 
 ## 2. Get your API key
 
@@ -16,6 +16,8 @@ Sign up at [app.dos.ai](https://app.dos.ai). Every new account receives **$5 in 
 ## 3. Make your first request
 
 DOS AI is fully compatible with the OpenAI SDK. Install it and point it at our API.
+
+Use `auto` for smart routing across eligible models, or specify `dos` ([dos.ai/models/dos](https://dos.ai/models/dos)) or any other catalog model ID directly. Backward-compatible aliases `dos-auto` (for `auto`) and `dos-ai` (for `dos`) remain supported.
 
 ### Python
 
@@ -32,7 +34,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="dos-ai",
+    model="auto",
     messages=[
         {"role": "user", "content": "What is the capital of France?"}
     ],
@@ -56,7 +58,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "auto",
   messages: [
     { role: "user", content: "What is the capital of France?" }
   ],
@@ -72,7 +74,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Authorization: Bearer dos_sk_..." \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "dos-ai",
+    "model": "auto",
     "messages": [
       {"role": "user", "content": "What is the capital of France?"}
     ]
@@ -94,7 +96,7 @@ client = OpenAI(
 )
 
 stream = client.chat.completions.create(
-    model="dos-ai",
+    model="auto",
     messages=[
         {"role": "user", "content": "Write a short poem about open-source AI."}
     ],
@@ -119,7 +121,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "auto",
   messages: [
     { role: "user", content: "Write a short poem about open-source AI." }
   ],
@@ -140,7 +142,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Authorization: Bearer dos_sk_..." \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "dos-ai",
+    "model": "auto",
     "messages": [
       {"role": "user", "content": "Write a short poem about open-source AI."}
     ],
