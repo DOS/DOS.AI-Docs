@@ -75,12 +75,13 @@ When no offering of the requested model meets the level, the request fails with 
 {
   "error": {
     "message": "no provider is available for this model under the requested Zero Data Retention (ZDR) policy",
+    "param": "provider.data_collection",
     "type": "invalid_request_error"
   }
 }
 ```
 
-Use `data_collection: "deny"` for external models, or send ZDR requests to `dos`.
+Use `data_collection: "deny"` for external models, or send ZDR requests to `dos`. A model whose offerings all allow data use (`data_retention: "allow"` in the catalog) fails under `data_collection: "deny"` too. If your organization turns on zero data retention in its settings, every request from it is treated as `zdr: true`.
 
 Under either level, DOS AI does not cache the request. It confirms the level on the response with `X-Data-Collection: deny`, and also with `X-DOS-ZDR: true` for zero data retention.
 
