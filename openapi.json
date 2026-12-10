@@ -76,7 +76,7 @@
             "type": "array"
           },
           "model": {
-            "example": "claude-3-5-sonnet-20241022",
+            "example": "claude-sonnet-5-5",
             "type": "string"
           },
           "stream": {
@@ -228,8 +228,8 @@
             "type": "array"
           },
           "model": {
-            "description": "ID of the model to use (e.g. `dos-ai`, `deepseek/deepseek-chat`, `qwen/qwen-2.5-72b-instruct`).",
-            "example": "dos-ai",
+            "description": "ID of the model to use (e.g. `dos`, `deepseek-v4.1-flash`, `qwen3.8-max`).",
+            "example": "dos",
             "type": "string"
           },
           "presence_penalty": {
@@ -306,7 +306,7 @@
             "type": "string"
           },
           "model": {
-            "example": "dos-ai",
+            "example": "dos",
             "type": "string"
           },
           "object": {
@@ -518,7 +518,7 @@
       "ImageGenerationRequest": {
         "properties": {
           "model": {
-            "example": "flux-1-schnell",
+            "example": "nano-banana-2",
             "type": "string"
           },
           "n": {
@@ -654,7 +654,7 @@
       "ModelObject": {
         "properties": {
           "context_length": {
-            "example": 131072,
+            "example": 1048576,
             "type": "integer"
           },
           "created": {
@@ -662,7 +662,7 @@
             "type": "integer"
           },
           "id": {
-            "example": "deepseek/deepseek-chat",
+            "example": "deepseek-v4.1-flash",
             "type": "string"
           },
           "object": {
@@ -689,7 +689,7 @@
         "properties": {
           "completion": {
             "description": "Price per completion token in USD as a string (OpenRouter format).",
-            "example": "0.00000028",
+            "example": "0.00000084",
             "type": "string"
           },
           "image": {
@@ -699,7 +699,7 @@
           },
           "prompt": {
             "description": "Price per prompt token in USD as a string (OpenRouter format).",
-            "example": "0.00000014",
+            "example": "0.00000021",
             "type": "string"
           },
           "request": {
@@ -1396,7 +1396,7 @@
         "operationId": "retrieveModel",
         "parameters": [
           {
-            "description": "The ID of the model to retrieve (e.g. `dos-ai`, `deepseek/deepseek-chat`)",
+            "description": "The ID of the model to retrieve (e.g. `dos`, `deepseek-v4.1-flash`)",
             "in": "path",
             "name": "model_id",
             "required": true,

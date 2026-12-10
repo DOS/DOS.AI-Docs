@@ -58,7 +58,7 @@ const client = new OpenAI({
 curl https://api.dos.ai/v1/chat/completions \
   -H "Authorization: Bearer dos_sk_..." \
   -H "Content-Type: application/json" \
-  -d '{"model": "dos-ai", "messages": [{"role": "user", "content": "Hello"}]}'
+  -d '{"model": "dos", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
 ### With environment variables (recommended)

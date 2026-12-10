@@ -84,7 +84,7 @@ paths:
         - name: model_id
           in: path
           required: true
-          description: The ID of the model to retrieve (e.g. `dos-ai`, `deepseek/deepseek-chat`)
+          description: The ID of the model to retrieve (e.g. `dos`, `deepseek-v4.1-flash`)
           schema:
             type: string
       responses:
@@ -506,8 +506,8 @@ components:
       properties:
         model:
           type: string
-          description: ID of the model to use (e.g. `dos-ai`, `deepseek/deepseek-chat`, `qwen/qwen-2.5-72b-instruct`).
-          example: dos-ai
+          description: ID of the model to use (e.g. `dos`, `deepseek-v4.1-flash`, `qwen3.8-max`).
+          example: dos
         messages:
           type: array
           description: A list of messages comprising the conversation so far.
@@ -604,7 +604,7 @@ components:
           example: 1711000000
         model:
           type: string
-          example: dos-ai
+          example: dos
         choices:
           type: array
           items:
@@ -674,7 +674,7 @@ components:
       properties:
         id:
           type: string
-          example: deepseek/deepseek-chat
+          example: deepseek-v4.1-flash
         object:
           type: string
           example: model
@@ -686,7 +686,7 @@ components:
           example: deepseek
         context_length:
           type: integer
-          example: 131072
+          example: 1048576
         pricing:
           $ref: '#/components/schemas/ModelPricing'
 
@@ -699,11 +699,11 @@ components:
         prompt:
           type: string
           description: Price per prompt token in USD as a string (OpenRouter format).
-          example: "0.00000014"
+          example: "0.00000021"
         completion:
           type: string
           description: Price per completion token in USD as a string (OpenRouter format).
-          example: "0.00000028"
+          example: "0.00000084"
         request:
           type: string
           description: Fixed price per request in USD if applicable.
@@ -891,7 +891,7 @@ components:
       properties:
         model:
           type: string
-          example: claude-3-5-sonnet-20241022
+          example: claude-sonnet-5-5
         messages:
           type: array
           items:
@@ -995,7 +995,7 @@ components:
           example: A cute baby sea otter floating on water in impressionist oil painting style
         model:
           type: string
-          example: flux-1-schnell
+          example: nano-banana-2
         n:
           type: integer
           default: 1

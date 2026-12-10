@@ -32,4 +32,4 @@ You can store one key per provider (per account, or per project if you use proje
 ## Notes
 
 - BYOK applies to chat/completions that are routed to a **supported external provider**.
-- It does **not** apply to self-hosted models (such as `dos-ai`) or to [embeddings](../api-reference/embeddings.md) - those are served on DOS AI's own infrastructure and billed as usual.
+- It does **not** apply to self-hosted models (such as `dos`) or to [embeddings](../api-reference/embeddings.md) - those are served on DOS AI's own infrastructure and billed as usual.

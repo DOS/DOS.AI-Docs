@@ -52,8 +52,11 @@ Video generation runs in the background. The call returns immediately with a `ta
 | `wan-t2v` (default) | Wan 2.7 text-to-video |
 | `wan2.7-t2v` | Wan 2.7 text-to-video |
 | `wan-i2v` / `wan2.7-i2v` | Wan 2.7 image-to-video |
-| `wan2.6-t2v` | Wan 2.6 text-to-video |
-| `wan2.6-i2v` | Wan 2.6 image-to-video |
+| `wan2.7-t2v-1080p` / `wan2.7-i2v-1080p` | Wan 2.7 at 1080p |
+| `wan3.0-video`, `wan3.0-video-480p`, `wan3.0-video-1080p` | Wan 3.0 video |
+| `wan3.0-video-prime`, `wan3.0-video-prime-480p`, `wan3.0-video-prime-1080p` | Wan 3.0 Prime video |
+
+Per-video prices are on [dos.ai/models](https://dos.ai/models) and in `GET /v1/catalog`.
 
 > When `image_url` is supplied with a text-to-video model, DOS AI automatically routes to that model's image-to-video variant.
 
@@ -92,13 +95,15 @@ POST https://api.dos.ai/v1/audio/generations
 
 Generates music from a text prompt and/or lyrics. This call is **synchronous** and typically takes 30-60 seconds.
 
+> **Currently unavailable.** No music generation model is currently served, so this endpoint returns an error. The request and response shapes below are kept for reference; check [dos.ai/models](https://dos.ai/models) for available models.
+
 #### Request Body
 
 | Parameter | Type | Required | Default | Description |
 | --------- | ---- | -------- | ------- | ----------- |
 | `prompt` | string | Yes* | - | Description / style of the music. |
 | `lyrics` | string | Yes* | - | Lyrics for the song. |
-| `model` | string | No | `minimax-music-2.5` | Audio model ID. |
+| `model` | string | No | - | Audio model ID (no model is currently served). |
 | `duration` | integer | No | 180 | Target length in seconds. |
 | `instrumental` | boolean | No | false | Generate an instrumental track (no vocals). |
 
@@ -110,7 +115,7 @@ Generates music from a text prompt and/or lyrics. This call is **synchronous** a
 {
   "id": "trace-xyz789",
   "created": 1718000000,
-  "model": "minimax-music-2.5",
+  "model": "<audio-model-id>",
   "provider": "minimax",
   "data": [
     { "url": "https://.../music.mp3", "duration": 30.0 }

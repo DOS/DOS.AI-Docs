@@ -26,7 +26,7 @@ Tools are defined in the `tools` array of the request. Each tool has a `type` of
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [
     { "role": "user", "content": "What is the weather in Hanoi?" }
   ],
@@ -107,7 +107,7 @@ After executing the function, send the result back by appending both the assista
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [
     { "role": "user", "content": "What is the weather in Hanoi?" },
     {
@@ -243,7 +243,7 @@ You can control whether and how the model uses tools with the `tool_choice` para
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [{ "role": "user", "content": "What is the weather?" }],
   "tools": ["..."],
   "tool_choice": "required"
@@ -305,7 +305,7 @@ def get_weather(city: str, unit: str = "celsius") -> dict:
 messages = [{"role": "user", "content": "What is the weather like in Hanoi?"}]
 
 response = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=messages,
     tools=tools,
 )
@@ -339,7 +339,7 @@ if assistant_message.tool_calls:
 
     # Step 3: Get the final response with tool results
     final_response = client.chat.completions.create(
-        model="dos-ai",
+        model="dos",
         messages=messages,
         tools=tools,
     )
@@ -393,7 +393,7 @@ const messages = [
 ];
 
 let response = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "dos",
   messages,
   tools,
 });
@@ -423,7 +423,7 @@ if (assistantMessage.tool_calls) {
 
   // Step 3: Get the final response
   response = await client.chat.completions.create({
-    model: "dos-ai",
+    model: "dos",
     messages,
     tools,
   });
@@ -442,7 +442,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer dos_sk_your_api_key_here" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "user", "content": "What is the weather in Hanoi?"}
     ],
@@ -470,7 +470,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer dos_sk_your_api_key_here" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "user", "content": "What is the weather in Hanoi?"},
       {

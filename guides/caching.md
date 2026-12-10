@@ -49,7 +49,7 @@ A deterministic request is cached automatically. Run this twice - the first call
 curl -i https://api.dos.ai/v1/chat/completions \
   -H "Authorization: Bearer dos_sk_your_key" \
   -H "Content-Type: application/json" \
-  -d '{"model": "dos-ai", "temperature": 0, "messages": [{"role": "user", "content": "Capital of Vietnam?"}]}'
+  -d '{"model": "dos", "temperature": 0, "messages": [{"role": "user", "content": "Capital of Vietnam?"}]}'
 ```
 
 To cache a non-deterministic request (`temperature > 0`), opt in with the header:
@@ -59,7 +59,7 @@ curl -i https://api.dos.ai/v1/chat/completions \
   -H "Authorization: Bearer dos_sk_your_key" \
   -H "X-DOS-Cache: on" \
   -H "Content-Type: application/json" \
-  -d '{"model": "dos-ai", "temperature": 0.7, "messages": [{"role": "user", "content": "Capital of Vietnam?"}]}'
+  -d '{"model": "dos", "temperature": 0.7, "messages": [{"role": "user", "content": "Capital of Vietnam?"}]}'
 ```
 
 To always bypass the cache, send `X-DOS-Cache: off`.

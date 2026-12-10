@@ -15,7 +15,7 @@ DOS AI is designed for seamless compatibility with popular developer tools, codi
 3. Configure the following fields:
    * **Base URL:** `https://api.dos.ai/v1`
    * **API Key:** `dos_sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`
-   * **Model ID:** Enter your preferred model ID (e.g. `deepseek/deepseek-chat`, `qwen/qwen-2.5-coder-32b-instruct`, or `dos-ai`).
+   * **Model ID:** Enter your preferred model ID (e.g. `deepseek-v4.1-flash`, `qwen2.5-coder-32b-instruct`, or `dos`).
 4. Click **Done**.
 
 ### Supported Features in Cline
@@ -35,7 +35,7 @@ DOS AI is designed for seamless compatibility with popular developer tools, codi
 3. Enter settings:
    * **Base URL:** `https://api.dos.ai/v1`
    * **API Key:** `dos_sk_...`
-   * **Model:** Choose your desired model ID (e.g., `deepseek/deepseek-chat`).
+   * **Model:** Choose your desired model ID (e.g., `deepseek-v4.1-flash`).
 4. Save settings. Roo Code will automatically test connection using `/v1/models` and `/v1/key`.
 
 ---

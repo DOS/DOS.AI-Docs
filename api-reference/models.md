@@ -29,36 +29,36 @@ No request body or query parameters are required.
   "object": "list",
   "data": [
     {
-      "id": "dos-ai",
+      "id": "dos",
       "object": "model",
       "created": 1711000000,
-      "owned_by": "dos-ai",
-      "context_length": 131072,
+      "owned_by": "dos",
+      "context_length": 262144,
       "pricing": {
-        "prompt": "0.00000015",
-        "completion": "0.00000015"
+        "prompt": "0.00000007",
+        "completion": "0.0000005"
       }
     },
     {
-      "id": "deepseek/deepseek-chat",
+      "id": "deepseek-v4.1-flash",
       "object": "model",
       "created": 1711000000,
       "owned_by": "deepseek",
-      "context_length": 131072,
+      "context_length": 1048576,
       "pricing": {
-        "prompt": "0.00000014",
-        "completion": "0.00000028"
+        "prompt": "0.00000021",
+        "completion": "0.00000084"
       }
     },
     {
-      "id": "qwen/qwen-2.5-72b-instruct",
+      "id": "qwen3.8-max",
       "object": "model",
       "created": 1711000000,
       "owned_by": "alibaba",
-      "context_length": 131072,
+      "context_length": 1000000,
       "pricing": {
-        "prompt": "0.00000035",
-        "completion": "0.00000035"
+        "prompt": "0.0000017",
+        "completion": "0.0000051"
       }
     }
   ]
@@ -77,25 +77,27 @@ No request body or query parameters are required.
 | `data[].owned_by` | string | The organization that owns or hosts the model. |
 | `data[].context_length` | integer | Maximum context window in tokens. |
 | `data[].pricing` | object | OpenRouter-compatible pricing metadata. |
-| `data[].pricing.prompt` | string | Price per input/prompt token in USD as a string (e.g. `"0.00000014"`). |
-| `data[].pricing.completion` | string | Price per output/completion token in USD as a string (e.g. `"0.00000028"`). |
+| `data[].pricing.prompt` | string | Price per input/prompt token in USD as a string (e.g. `"0.00000021"`). |
+| `data[].pricing.completion` | string | Price per output/completion token in USD as a string (e.g. `"0.00000084"`). |
 
 ## Retrieve Model (`GET /v1/models/:model_id`)
 
 Retrieve metadata and pricing for a single model:
 
 ```bash
-curl https://api.dos.ai/v1/models/dos-ai
+curl https://api.dos.ai/v1/models/dos
 ```
 
 The `id` field is the value you use when specifying a model in API requests:
 
 | Model Name | Model ID |
 | ---------- | -------- |
-| Qwen3.5-35B-A3B | `dos-ai` |
+| DOS | `dos` |
+| Smart Router | `auto` |
+| GPT-6 Luna | `gpt-6-luna` |
 | Llama 3.3 70B | `llama-3.3-70b` |
-| DeepSeek V3 | `deepseek-v3` |
-| Llama 3.1 8B | `llama-3.1-8b` |
+
+For the full list, call `GET /v1/models` or see [dos.ai/models](https://dos.ai/models).
 
 ## Error Responses
 

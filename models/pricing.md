@@ -4,10 +4,10 @@ DOS AI uses a simple **pay-as-you-go** pricing model. You only pay for the token
 
 ## Zero-Markup Policy
 
-DOS AI operates on a strict **Zero-Markup Policy**:
-- **100% Provider Published List Price**: We sell cloud and third-party models at exactly 100% of the upstream provider's official published list price (`markup_pct = 0`).
-- **No Hidden Fees or Surcharges**: You never pay more for tokens than you would by calling providers directly.
-- **Single Transparent Bill**: Consolidate multiple model providers into one unified account, API key, and balance without paying markup penalties.
+DOS AI sells cloud and third-party models at no more than the upstream provider's official published list price:
+- **Never above list price**: You never pay more for tokens than the provider's published list price.
+- **Promotions are marked**: Some provider routes run below list price. The catalog marks each one with `promo_pct`, and the tables below show it in the **Promotion** column.
+- **Single Transparent Bill**: Consolidate multiple model providers into one unified account, API key, and balance.
 
 ---
 
@@ -17,12 +17,12 @@ Every new account receives **$5.00 in free credits** to get started. This is eno
 
 | Model | Approximate Free Usage |
 | :---- | :--------------------- |
-| **GPT-6 Luna** | ~50 million input tokens (or 10M output tokens) |
-| **DOS Curated Endpoint (`dos`)** | ~71 million input tokens (or 10M output tokens) |
-| **DeepSeek V4.1 Flash** | ~16.6 million input tokens (or 4.1M output tokens) |
-| **Gemini 3.8 Flash** | ~6.3 million tokens |
+| **GPT-6 Luna** | ~53 million input tokens (or ~11M output tokens) |
+| **DOS (in-house)** | ~71 million input tokens (or ~10M output tokens) |
+| **DeepSeek V4.1 Flash** | ~24 million input tokens (or ~6.0M output tokens) |
+| **Gemini 3.8 Flash** | ~6.7 million input tokens (or ~1.3M output tokens) |
 
-> Free credits do not expire. No credit card is required to start.
+> Estimates use the 2026-12-10 prices below. Free credits do not expire. No credit card is required to start.
 
 ### Cash Gate & Promotional Credit Policy
 
@@ -34,48 +34,46 @@ To prevent multi-account abuse on upstream cloud providers while offering fricti
 
 ## Per-Token Pricing
 
-Pricing is calculated per **1 million tokens** (input, output, and cached input). All rates are statically database-driven from the Supabase catalog (`dosai.model_pricing`) and strictly follow official provider published prices.
+Pricing is calculated per **1 million tokens** (input, output, and cached input). For the full, current price list, see [dos.ai/models](https://dos.ai/models) and [dos.ai/pricing](https://dos.ai/pricing), or call `GET https://api.dos.ai/v1/catalog`.
 
-### Smart Router & Curated Platform Models
+### Smart Router & In-House Model
 
-| Model | Provider | Input Price (per 1M) | Output Price (per 1M) | Cached Input (per 1M) | Billing Policy |
-| :---- | :------- | :------------------- | :-------------------- | :-------------------- | :------------- |
-| **Smart Router (`auto`)** | Dynamic | Variable | Variable | Variable | Billed at target model's exact rate |
-| **DOS Curated Endpoint (`dos`)** | DOS.AI (Singapore cluster) | **$0.07** | **$0.50** | — | Wholesale fixed rate (Singapore GPU default) |
+| Model | Provider | Input Price (per 1M) | Output Price (per 1M) | Billing Policy |
+| :---- | :------- | :------------------- | :-------------------- | :------------- |
+| **Smart Router (`auto`)** | Dynamic | Variable | Variable | Billed at the rate of the model that served the request |
+| **DOS (`dos`)** | DOS.AI | **$0.07** | **$0.50** | Fixed rate |
 
-*Note: Calls targeting `model: "dos"` execute on the Singapore GPU cluster at the fixed $0.07/$0.50 rate. Direct calls to individual curated engines (e.g. `gpt-6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`) or auto-escalations via `auto` are billed at each target engine's exact published rate.*
+*Note: Direct calls to individual models (e.g. `gpt-6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`) and requests that `auto` routes to them are billed at that model's rate.*
 
 ### Frontier & Partner Cloud Models
 
-| Model | Provider | Input Price (per 1M) | Output Price (per 1M) | Cached Input (per 1M) | Context Window |
-| :---- | :------- | :------------------- | :-------------------- | :-------------------- | :------------- |
-| **GPT-6 Luna** | OpenAI / Azure | **$0.10** | **$0.50** | $0.01 | 1.05M |
-| **GPT-6 Sol** | OpenAI / Azure | $2.00 | $10.00 | $0.20 | 1.05M |
-| **GPT-6 Astra** | OpenAI | $5.00 | $25.00 | $0.50 | 1.05M |
-| **Gemini 3.8 Flash** | Google Cloud | $0.79 | $3.94 | $0.20 | 1M |
-| **DeepSeek V4.1 Flash** | Alibaba / DeepSeek | $0.30 | $1.20 | $0.03 | 1M |
-| **Qwen 3.8 Flash** | Alibaba Cloud | $0.15 | $0.47 | $0.016 | 1M |
-| **Qwen 3.8 27B** | Alibaba Cloud | $0.50 | $3.00 | $0.10 | 1M |
-| **Qwen 3.8 Max** | Alibaba Cloud | $2.00 | $6.00 | $0.25 | 1M |
-| **Claude Sonnet 5** | Anthropic | $3.00 | $15.00 | $0.30 | 1M |
-| **Claude Opus 5** | Anthropic | $15.00 | $75.00 | $1.50 | 1M |
-| **Muse Wonder 1.0** | Meta | $0.30 | $1.20 | $0.04 | 128K |
-| **Muse Spark 1.3** | Meta | $0.36 | $1.52 | $0.04 | 128K |
-| **Muse Spark 1.3 (Contributor)** | Meta | $0.00 | $0.00 | $0.00 | 128K |
-| **Muse Spark 1.2** | Meta | $0.26 | $1.04 | $0.04 | 128K |
-| **Muse Spark 1.1** | Meta | $0.36 | $1.42 | $0.04 | 128K |
+| Model | Model ID | Input (per 1M) | Output (per 1M) | Cached input (per 1M) | Context | Promotion |
+| :---- | :------- | :------------- | :-------------- | :-------------------- | :------ | :-------- |
+| **GPT-6 Luna** | `gpt-6-luna` | $0.095 | $0.475 | $0.0095 | 1.05M | 5% off list via Azure |
+| **GPT-6 Sol** | `gpt-6-sol` | $1.90 | $9.50 | $0.19 | 1.05M | 5% off list via Azure |
+| **GPT-6 Astra** | `gpt-6-astra` | $9.50 | $47.50 | $0.95 | 1.05M | 5% off list via Azure |
+| **Gemini 3.8 Flash** | `gemini-3.8-flash` | $0.75 | $3.75 | $0.075 | 1M | — |
+| **Gemini 4 Hydrogen** | `gemini-4-hydrogen` | $1.50 | $7.50 | $0.075 | 1.05M | — |
+| **DeepSeek V4.1 Flash** | `deepseek-v4.1-flash` | $0.21 | $0.84 | $0.0042 | 1.05M | 30% off list via BytePlus |
+| **DeepSeek V4 Pro** | `deepseek-v4-pro` | $0.528 | $1.584 | $0.0176 | 1M | 60% off list via BytePlus |
+| **Qwen 3.8 Flash** | `qwen3.8-flash` | $0.1275 | $0.3995 | $0.016 | 1M | 15% off list via Alibaba Cloud (Qwen) |
+| **Qwen 3.8 27B** | `qwen3.8-27b` | $0.20 | $2.50 | $0.05 | 256K | — |
+| **Qwen 3.8 Max** | `qwen3.8-max` | $1.70 | $5.10 | $0.25 | 1M | 15% off list via Alibaba Cloud (Qwen) |
+| **Claude Sonnet 5.5** | `claude-sonnet-5-5` | $2.00 | $10.00 | — | 1M | — |
+| **Claude Opus 5.5** | `claude-opus-5-5` | $4.00 | $20.00 | $0.20 | 1M | — |
+| **Claude Sonnet 5** | `claude-sonnet-5` | $2.00 | $10.00 | $0.20 | 1M | — |
+| **Claude Opus 5** | `claude-opus-5` | $5.00 | $25.00 | $0.50 | 1M | — |
+| **Muse Wonder 1.0** | `muse-wonder-1.0` | $4.00 | $20.00 | $0.20 | 1.05M | — |
+| **Muse Spark 1.3** | `muse-spark-1.3` | $1.25 | $4.25 | $0.15 | 1.05M | — |
+| **Muse Spark 1.3 (Contributor)** | `muse-spark-1.3-contributor` | $0.10 | $0.20 | $0.002 | 1.05M | — |
+| **Muse Spark 1.2** | `muse-spark-1.2` | $1.25 | $4.25 | $0.15 | 1.05M | — |
+| **Muse Spark 1.1** | `muse-spark-1.1` | $1.25 | $4.25 | $0.15 | 1.05M | — |
 
-> Prices are statically database-driven from the Supabase catalog and updated strictly via migrations. Check the [dashboard](https://app.dos.ai/models) or `GET /v1/models` for real-time account pricing.
+> Prices as of 2026-12-10, in USD per 1M tokens, from the Production catalog (`GET https://api.dos.ai/v1/catalog`). The price shown is the lowest current price across a model's providers. Prices change; the live list is at [dos.ai/models](https://dos.ai/models) and [dos.ai/pricing](https://dos.ai/pricing), and `GET /v1/catalog` returns the exact current prices, including any `promo_pct`.
 
 ### Prompt Caching Savings
 
-For supported models (including GPT-6 series, DeepSeek V4.1, Qwen 3.8, and Meta Muse), repeated prompt prefixes automatically benefit from prompt caching:
-- **GPT-6 Luna**: Cached input tokens are billed at **$0.01 / 1M tokens** (90% savings).
-- **Qwen 3.8 Flash**: Cached input tokens are billed at **$0.016 / 1M tokens** (89% savings).
-- **Qwen 3.8 27B**: Cached input tokens are billed at **$0.10 / 1M tokens** (80% savings).
-- **Qwen 3.8 Max**: Cached input tokens are billed at **$0.25 / 1M tokens** (87.5% savings).
-- **DeepSeek V4.1 Flash**: Cached input tokens are billed at **$0.03 / 1M tokens** (90% savings).
-- **Meta Muse (`muse-wonder-1.0`, `muse-spark-1.3`)**: Cached input tokens are billed at **$0.04 / 1M tokens** (up to 89% savings).
+For supported models, repeated prompt prefixes are billed at the lower **cached input** price shown in the table above. For example, on `gpt-6-luna` cached input costs $0.0095 per 1M tokens instead of $0.095. Cached prices are in `GET /v1/catalog` per provider (`retail_cached_in`, and `retail_explicit_cached_in` for explicit caching). In the tables, "—" means the cheapest route has no implicit cached-input price.
 
 ---
 

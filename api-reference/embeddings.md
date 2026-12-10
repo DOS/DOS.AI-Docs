@@ -73,7 +73,7 @@ API keys can be created and managed from the [dashboard](https://app.dos.ai).
 | ----- | ---------- | -------- |
 | **Qwen3-Embedding-4B** | 2560 | `qwen3-embedding-4b` |
 
-Served in FP16 on dedicated GPUs in Asia-Southeast, with an automatic cloud fallback for high availability. Embeddings are not affected by smart routing (`dos-auto`) or [BYOK](../guides/byok.md) - they are always served on DOS AI infrastructure.
+Served in FP16 on dedicated GPUs in Asia-Southeast, with an automatic cloud fallback for high availability. Embeddings are not affected by smart routing (`auto`) or [BYOK](../guides/byok.md) - they are always served on DOS AI infrastructure.
 
 ## Examples
 

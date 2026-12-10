@@ -62,7 +62,7 @@ Each message in the `messages` array is an object with the following fields:
   "id": "chatcmpl-abc123",
   "object": "chat.completion",
   "created": 1711000000,
-  "model": "dos-ai",
+  "model": "dos",
   "choices": [
     {
       "index": 0,
@@ -199,7 +199,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer dos_sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "What is the capital of France?"}
@@ -217,7 +217,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Authorization: Bearer dos_sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
   -N \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "user", "content": "Write a haiku about programming."}
     ],
@@ -238,7 +238,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Explain quantum computing in simple terms."}
@@ -261,7 +261,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "dos",
   messages: [
     { role: "system", content: "You are a helpful assistant." },
     { role: "user", content: "Explain quantum computing in simple terms." },
@@ -280,7 +280,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer dos_sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "system", "content": "Respond in JSON format."},
       {"role": "user", "content": "List 3 programming languages with their year of creation."}
@@ -296,7 +296,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer dos_sk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "user", "content": "What is the weather in Tokyo?"}
     ],

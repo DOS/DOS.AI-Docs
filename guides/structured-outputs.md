@@ -8,7 +8,7 @@ The simplest way to get JSON output is to set `response_format` to `{ "type": "j
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [
     {
       "role": "system",
@@ -56,7 +56,7 @@ For stronger guarantees, you can provide a JSON Schema that the model's output m
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [
     {
       "role": "user",
@@ -136,7 +136,7 @@ client = OpenAI(
 
 # Simple JSON mode
 response = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=[
         {
             "role": "system",
@@ -171,7 +171,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=[
         {
             "role": "user",
@@ -241,7 +241,7 @@ const client = new OpenAI({
 
 // Simple JSON mode
 const response = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "dos",
   messages: [
     {
       role: "system",
@@ -272,7 +272,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "dos",
   messages: [
     {
       role: "user",
@@ -323,7 +323,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer dos_sk_your_api_key_here" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {
         "role": "system",
