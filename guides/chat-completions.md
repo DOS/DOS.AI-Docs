@@ -28,7 +28,7 @@ Content-Type: application/json
 Authorization: Bearer dos_sk_your_api_key_here
 
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [
     { "role": "user", "content": "What is the capital of France?" }
   ]
@@ -42,7 +42,7 @@ Authorization: Bearer dos_sk_your_api_key_here
   "id": "chatcmpl-abc123",
   "object": "chat.completion",
   "created": 1711500000,
-  "model": "dos-ai",
+  "model": "dos",
   "choices": [
     {
       "index": 0,
@@ -78,7 +78,7 @@ Use the system message to instruct the model on how to behave:
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [
     {
       "role": "system",
@@ -96,7 +96,7 @@ Use the system message to instruct the model on how to behave:
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `model` | string | *required* | Model ID to use (e.g., `dos-ai`). |
+| `model` | string | *required* | Model ID to use (e.g., `dos`). |
 | `messages` | array | *required* | List of messages in the conversation. |
 | `temperature` | float | 0.7 | Sampling temperature between 0 and 2. Lower values make output more deterministic. |
 | `max_tokens` | integer | model default | Maximum number of tokens to generate in the response. |
@@ -118,7 +118,7 @@ It is generally recommended to adjust one or the other, not both simultaneously.
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [{ "role": "user", "content": "Write a haiku about AI." }],
   "temperature": 1.2,
   "max_tokens": 50
@@ -131,7 +131,7 @@ To maintain context across multiple exchanges, include previous messages in the 
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [
     { "role": "system", "content": "You are a math tutor." },
     { "role": "user", "content": "What is the derivative of x^2?" },
@@ -152,7 +152,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer dos_sk_your_api_key_here" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "Explain quantum computing in simple terms."}
@@ -175,7 +175,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Explain quantum computing in simple terms."},
@@ -201,7 +201,7 @@ response = requests.post(
         "Authorization": "Bearer dos_sk_your_api_key_here",
     },
     json={
-        "model": "dos-ai",
+        "model": "dos",
         "messages": [
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": "Explain quantum computing in simple terms."},
@@ -228,7 +228,7 @@ const client = new OpenAI({
 });
 
 const response = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "dos",
   messages: [
     { role: "system", content: "You are a helpful assistant." },
     { role: "user", content: "Explain quantum computing in simple terms." },
@@ -252,7 +252,7 @@ const response = await fetch("https://api.dos.ai/v1/chat/completions", {
     Authorization: "Bearer dos_sk_your_api_key_here",
   },
   body: JSON.stringify({
-    model: "dos-ai",
+    model: "dos",
     messages: [
       { role: "system", content: "You are a helpful assistant." },
       { role: "user", content: "Explain quantum computing in simple terms." },
@@ -329,7 +329,8 @@ def chat_with_retry(payload, max_retries=3):
 
 | Model ID | Description |
 |----------|-------------|
-| `dos-ai` | Qwen3.5-35B-A3B -- fast, efficient, recommended for most tasks. |
+| `dos` | DOS in-house model (Qwen 3.8 27B) -- fast, efficient, recommended for most tasks. |
+| `auto` | Smart Router -- picks a model for each request. |
 
 Check the [Models](../api-reference/models.md) endpoint for the current list of available models.
 

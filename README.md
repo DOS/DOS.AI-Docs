@@ -75,17 +75,18 @@ Safety and threat intelligence engine with AI detection capabilities.
 
 ## Available models
 
-| Model ID | Base model | Context | Pricing |
+| Model ID | Model | Context | Pricing (as of 2026-12-10) |
 | --- | --- | --- | --- |
-| `auto` | Smart routing (auto-select) | varies | varies |
-| `dos` | Qwen3.5-35B-A3B | 128K | $0.15 / 1M tokens |
-| `llama-4-maverick` | Llama 4 Maverick 17B-128E | 1M | $0.17 / 1M input |
-| `llama-4-scout` | Llama 4 Scout 17B-16E | 640K | $0.11 / 1M input |
-| `deepseek-v3` | DeepSeek V3 | 128K | $0.25 / 1M tokens |
-| `llama-3.3-70b` | Llama 3.3 70B | 128K | $0.20 / 1M tokens |
-| `llama-3.1-8b` | Llama 3.1 8B | 128K | $0.05 / 1M tokens |
+| `auto` | Smart routing (auto-select) | varies | Rate of the model that serves the request |
+| `dos` | DOS (in-house, Qwen 3.8 27B on the Singapore cluster) | 256K | $0.07 in / $0.50 out per 1M |
+| `gpt-6-luna` | GPT-6 Luna | 1.05M | $0.095 in / $0.475 out per 1M |
+| `gemini-3.8-flash` | Gemini 3.8 Flash | 1M | $0.75 in / $3.75 out per 1M |
+| `deepseek-v4.1-flash` | DeepSeek V4.1 Flash | 1.05M | $0.21 in / $0.84 out per 1M |
+| `qwen3.8-max` | Qwen 3.8 Max | 1M | $1.70 in / $5.10 out per 1M |
+| `claude-sonnet-5-5` | Claude Sonnet 5.5 | 1M | $2.00 in / $10.00 out per 1M |
+| `llama-3.3-70b` | Llama 3.3 70B | 23K | $0.293 in / $2.253 out per 1M |
 
-More models are added regularly. Check the [catalog endpoint](https://api.dos.ai/v1/catalog) or the [dashboard](https://app.dos.ai/models) for the latest list.
+Prices are from the Production catalog on 2026-12-10 and may change. See [dos.ai/models](https://dos.ai/models) for every model and its current price, or call the [catalog endpoint](https://api.dos.ai/v1/catalog).
 
 > **Note:** `auto` (smart router) and `dos` ([dos.ai/models/dos](https://dos.ai/models/dos)) are distinct model IDs. Backward-compatible aliases `dos-auto` (for `auto`) and `dos-ai` (for `dos`) remain supported.
 

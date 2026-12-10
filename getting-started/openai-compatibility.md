@@ -22,7 +22,7 @@ client = OpenAI(
 
 # Everything else stays the same
 response = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=[{"role": "user", "content": "Hello!"}],
     temperature=0.7,
     max_tokens=256,
@@ -45,7 +45,7 @@ const client = new OpenAI({
 
 // Everything else stays the same
 const response = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "dos",
   messages: [{ role: "user", content: "Hello!" }],
   temperature: 0.7,
   max_tokens: 256,
@@ -61,7 +61,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Authorization: Bearer dos_sk_..." \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [{"role": "user", "content": "Hello!"}],
     "temperature": 0.7,
     "max_tokens": 256
@@ -104,7 +104,7 @@ The `/v1/chat/completions` endpoint supports the following request parameters:
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `model` | string | **Required.** Model ID (e.g., `dos-ai`) |
+| `model` | string | **Required.** Model ID (e.g., `dos`) |
 | `messages` | array | **Required.** Conversation messages (`role` + `content`) |
 | `temperature` | float | Sampling temperature (0.0 -- 2.0). Default: 1.0 |
 | `top_p` | float | Nucleus sampling threshold. Default: 1.0 |
@@ -128,7 +128,7 @@ from langchain_openai import ChatOpenAI
 llm = ChatOpenAI(
     base_url="https://api.dos.ai/v1",
     api_key="dos_sk_...",
-    model="dos-ai",
+    model="dos",
 )
 
 response = llm.invoke("Explain recursion in one sentence.")
@@ -143,7 +143,7 @@ from llama_index.llms.openai_like import OpenAILike
 llm = OpenAILike(
     api_base="https://api.dos.ai/v1",
     api_key="dos_sk_...",
-    model="dos-ai",
+    model="dos",
     is_chat_model=True,
 )
 ```
@@ -160,7 +160,7 @@ const dosai = createOpenAI({
 });
 
 const { text } = await generateText({
-  model: dosai("dos-ai"),
+  model: dosai("dos"),
   prompt: "Explain recursion in one sentence.",
 });
 ```
@@ -172,7 +172,7 @@ While we aim for full compatibility, there are a few differences to be aware of:
 | Feature | Status | Notes |
 | --- | --- | --- |
 | Chat completions | Supported | Full compatibility including streaming |
-| Model names | Different | Use DOS AI model IDs (e.g., `dos-ai` instead of `gpt-4o`) |
+| Model names | Different | Use DOS AI model IDs (e.g., `dos` instead of `gpt-4o`) |
 | Function calling / tools | Supported | Works with vLLM tool-calling implementation |
 | JSON mode | Supported | Set `response_format: {"type": "json_object"}` |
 | Vision (image inputs) | Model-dependent | Supported if the underlying model handles vision |
@@ -189,7 +189,7 @@ Switching from OpenAI to DOS AI:
 - [ ] Sign up at [app.dos.ai](https://app.dos.ai) and create an API key
 - [ ] Update `base_url` / `baseURL` to `https://api.dos.ai/v1`
 - [ ] Update `api_key` / `apiKey` to your `dos_sk_...` key
-- [ ] Update the `model` parameter to a DOS AI model ID (e.g., `dos-ai`)
+- [ ] Update the `model` parameter to a DOS AI model ID (e.g., `dos`)
 - [ ] Test your application -- request/response format is identical
 - [ ] (Optional) Update environment variable names for clarity:
 
@@ -216,7 +216,7 @@ dosai_client = OpenAI(base_url="https://api.dos.ai/v1", api_key="dos_sk_...")
 # Route requests based on your needs
 def get_completion(prompt, provider="dosai"):
     client = dosai_client if provider == "dosai" else openai_client
-    model = "dos-ai" if provider == "dosai" else "gpt-4o"
+    model = "dos" if provider == "dosai" else "gpt-4o"
 
     return client.chat.completions.create(
         model=model,

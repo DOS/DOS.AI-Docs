@@ -59,7 +59,7 @@ By default, streaming responses do not include token usage. To receive usage dat
 
 ```json
 {
-  "model": "dos-ai",
+  "model": "dos",
   "messages": [{"role": "user", "content": "Hello!"}],
   "stream": true,
   "stream_options": {
@@ -92,7 +92,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Authorization: Bearer dos_sk_your_api_key_here" \
   -N \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "user", "content": "Write a short poem about the ocean."}
     ],
@@ -113,7 +113,7 @@ client = OpenAI(
 )
 
 stream = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=[
         {"role": "user", "content": "Write a short poem about the ocean."}
     ],
@@ -142,7 +142,7 @@ client = AsyncOpenAI(
 
 async def main():
     stream = await client.chat.completions.create(
-        model="dos-ai",
+        model="dos",
         messages=[
             {"role": "user", "content": "Write a short poem about the ocean."}
         ],
@@ -175,7 +175,7 @@ response = requests.post(
         "Authorization": "Bearer dos_sk_your_api_key_here",
     },
     json={
-        "model": "dos-ai",
+        "model": "dos",
         "messages": [
             {"role": "user", "content": "Write a short poem about the ocean."}
         ],
@@ -215,7 +215,7 @@ const client = new OpenAI({
 });
 
 const stream = await client.chat.completions.create({
-  model: "dos-ai",
+  model: "dos",
   messages: [
     { role: "user", content: "Write a short poem about the ocean." },
   ],
@@ -245,7 +245,7 @@ async function streamChat(messages) {
       Authorization: "Bearer dos_sk_your_api_key_here",
     },
     body: JSON.stringify({
-      model: "dos-ai",
+      model: "dos",
       messages,
       stream: true,
     }),
@@ -310,7 +310,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: dosai("dos-ai"),
+    model: dosai("dos"),
     messages,
   });
 
@@ -381,7 +381,7 @@ tools = [
 ]
 
 stream = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=[{"role": "user", "content": "What is the weather in Hanoi?"}],
     tools=tools,
     stream=True,
@@ -435,7 +435,7 @@ def stream_with_retry(messages, max_retries=3):
     for attempt in range(max_retries):
         try:
             stream = client.chat.completions.create(
-                model="dos-ai",
+                model="dos",
                 messages=messages,
                 stream=True,
             )
@@ -495,7 +495,7 @@ If you need the complete response text (e.g., for logging or saving to a databas
 
 ```python
 stream = client.chat.completions.create(
-    model="dos-ai",
+    model="dos",
     messages=[{"role": "user", "content": "Tell me a story."}],
     stream=True,
     stream_options={"include_usage": True},

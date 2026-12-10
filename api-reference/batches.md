@@ -21,14 +21,11 @@ The DOS.AI Batch API is **100% OpenAI-compatible**, so you can use existing Open
 
 | Model ID | Provider | Description | Discount |
 | :--- | :--- | :--- | :---: |
-| `dos` (or `dos-ai`) | DOS | DOS.AI's flagship model | **-50%** |
+| `dos` | DOS | DOS.AI's flagship model | **-50%** |
 | `deepseek-v4-pro` | Alibaba Cloud | Frontier reasoning and coding model | **-50%** |
 | `deepseek-v4.1-flash` | Alibaba Cloud | Ultra-fast, cost-effective general intelligence | **-50%** |
-| `deepseek-v4` | Alibaba Cloud | Flagship DeepSeek V4 foundation model | **-50%** |
-| `deepseek-chat` | Alibaba Cloud | Standard DeepSeek conversational model | **-50%** |
 | `qwen3.8-27b` | Alibaba Cloud | Qwen 3.8 27B high-efficiency instruct model | **-50%** |
 | `qwen3.8-max` | Alibaba Cloud | Qwen 3.8 flagship frontier model | **-50%** |
-| `qwen3.8-72b` | Alibaba Cloud | Qwen 3.8 dense open-weights model | **-50%** |
 
 ---
 

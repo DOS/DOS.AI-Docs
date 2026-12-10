@@ -29,10 +29,10 @@ No request body or query parameters are required.
   "object": "list",
   "data": [
     {
-      "id": "dos-ai",
+      "id": "dos",
       "object": "model",
       "created": 1711000000,
-      "owned_by": "dos-ai",
+      "owned_by": "dos",
       "context_length": 131072,
       "pricing": {
         "prompt": "0.00000015",
@@ -85,17 +85,19 @@ No request body or query parameters are required.
 Retrieve metadata and pricing for a single model:
 
 ```bash
-curl https://api.dos.ai/v1/models/dos-ai
+curl https://api.dos.ai/v1/models/dos
 ```
 
 The `id` field is the value you use when specifying a model in API requests:
 
 | Model Name | Model ID |
 | ---------- | -------- |
-| Qwen3.5-35B-A3B | `dos-ai` |
+| DOS (in-house) | `dos` |
+| Smart Router | `auto` |
+| GPT-6 Luna | `gpt-6-luna` |
 | Llama 3.3 70B | `llama-3.3-70b` |
-| DeepSeek V3 | `deepseek-v3` |
-| Llama 3.1 8B | `llama-3.1-8b` |
+
+For the full list, call `GET /v1/models` or see [dos.ai/models](https://dos.ai/models).
 
 ## Error Responses
 

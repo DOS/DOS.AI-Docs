@@ -42,7 +42,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "X-DOS-Guardrails: block" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "user", "content": "My email is jane@example.com - summarize my account."}
     ]
@@ -68,7 +68,7 @@ curl https://api.dos.ai/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "X-DOS-Guardrails: redact" \
   -d '{
-    "model": "dos-ai",
+    "model": "dos",
     "messages": [
       {"role": "user", "content": "Email jane@example.com, phone 0901234567 - draft a reply."}
     ]

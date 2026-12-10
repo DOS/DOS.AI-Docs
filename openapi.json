@@ -76,7 +76,7 @@
             "type": "array"
           },
           "model": {
-            "example": "claude-3-5-sonnet-20241022",
+            "example": "claude-sonnet-5-5",
             "type": "string"
           },
           "stream": {
@@ -228,8 +228,8 @@
             "type": "array"
           },
           "model": {
-            "description": "ID of the model to use (e.g. `dos-ai`, `deepseek/deepseek-chat`, `qwen/qwen-2.5-72b-instruct`).",
-            "example": "dos-ai",
+            "description": "ID of the model to use (e.g. `dos`, `deepseek-v4.1-flash`, `qwen3.8-max`).",
+            "example": "dos",
             "type": "string"
           },
           "presence_penalty": {
@@ -306,7 +306,7 @@
             "type": "string"
           },
           "model": {
-            "example": "dos-ai",
+            "example": "dos",
             "type": "string"
           },
           "object": {
@@ -518,7 +518,7 @@
       "ImageGenerationRequest": {
         "properties": {
           "model": {
-            "example": "flux-1-schnell",
+            "example": "nano-banana-2",
             "type": "string"
           },
           "n": {
@@ -662,7 +662,7 @@
             "type": "integer"
           },
           "id": {
-            "example": "deepseek/deepseek-chat",
+            "example": "deepseek-v4.1-flash",
             "type": "string"
           },
           "object": {
@@ -1396,7 +1396,7 @@
         "operationId": "retrieveModel",
         "parameters": [
           {
-            "description": "The ID of the model to retrieve (e.g. `dos-ai`, `deepseek/deepseek-chat`)",
+            "description": "The ID of the model to retrieve (e.g. `dos`, `deepseek-v4.1-flash`)",
             "in": "path",
             "name": "model_id",
             "required": true,
