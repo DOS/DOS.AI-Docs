@@ -1,6 +1,6 @@
 # Available Models
 
-DOS AI serves high-quality open-source LLMs and frontier cloud models via an OpenAI-compatible API. Self-hosted models run on dedicated GPU clusters in Singapore (`asia-southeast1-b`) with NVMe storage and sub-250ms TTFT. Cloud models are served via enterprise partner backends for maximum coverage and high availability.
+DOS AI serves high-quality open-source LLMs and frontier cloud models via an OpenAI-compatible API. Models are served by DOS.AI and by enterprise partner backends for coverage and high availability.
 
 ## Smart Routing (`auto`)
 
@@ -31,7 +31,7 @@ When a request needs advanced multi-step reasoning, complex coding, or agent loo
 
 ## Model Catalog
 
-### Curated Platform Models & In-House Cluster (`dos`)
+### Curated Platform Model (`dos`)
 
 `dos` is DOS.AI's curated meta-model and intelligent execution endpoint, pre-tuned for DOSClaw agent workflows, ReAct loops, and native tool-calling. It is priced at **$0.07** input / **$0.50** output per 1M tokens and served from a curated pool of selected models (`qwen3.8-27b`, `gpt-6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`).
 
@@ -56,7 +56,7 @@ A selection of the catalog. The full list of 66 chat models is at [dos.ai/models
 | **DeepSeek V4.1 Flash** | `deepseek-v4.1-flash` | $0.21 | $0.84 | $0.0042 | 1.05M | 30% off list via BytePlus |
 | **DeepSeek V4 Pro** | `deepseek-v4-pro` | $0.528 | $1.584 | $0.0176 | 1M | 60% off list via BytePlus |
 | **Qwen 3.8 Flash** | `qwen3.8-flash` | $0.1275 | $0.3995 | $0.016 | 1M | 15% off list via Alibaba Cloud (Qwen) |
-| **Qwen 3.8 27B** | `qwen3.8-27b` | $0.20 | $2.50 | — | 256K | — |
+| **Qwen 3.8 27B** | `qwen3.8-27b` | $0.20 | $2.50 | $0.05 | 256K | — |
 | **Qwen 3.8 Max** | `qwen3.8-max` | $1.70 | $5.10 | $0.25 | 1M | 15% off list via Alibaba Cloud (Qwen) |
 | **Claude Sonnet 5.5** | `claude-sonnet-5-5` | $2.00 | $10.00 | — | 1M | — |
 | **Claude Opus 5.5** | `claude-opus-5-5` | $4.00 | $20.00 | $0.20 | 1M | — |
