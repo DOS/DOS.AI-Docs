@@ -73,7 +73,7 @@ Pricing is calculated per **1 million tokens** (input, output, and cached input)
 
 ### Prompt Caching Savings
 
-For supported models, repeated prompt prefixes are billed at the lower **cached input** price shown in the table above. For example, on `gpt-6-luna` cached input costs $0.0095 per 1M tokens instead of $0.095. The cached price for every model is in `GET /v1/catalog` (`retail_cached_in` per provider).
+For supported models, repeated prompt prefixes are billed at the lower **cached input** price shown in the table above. For example, on `gpt-6-luna` cached input costs $0.0095 per 1M tokens instead of $0.095. Cached prices are in `GET /v1/catalog` per provider (`retail_cached_in`, and `retail_explicit_cached_in` for explicit caching). In the tables, "—" means the cheapest route has no implicit cached-input price.
 
 ---
 

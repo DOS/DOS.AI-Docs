@@ -13,19 +13,19 @@ response = client.chat.completions.create(
 )
 ```
 
-### Escalation Order for Complex Requests
+### Models for Complex Requests
 
-When a request needs advanced multi-step reasoning, complex coding, or agent loops, the Smart Router escalates through these models in order (as of 2026-12-10, from the `route_members` of `auto` in `GET /v1/catalog`):
+When a request needs advanced multi-step reasoning, complex coding, or agent loops, the Smart Router can route it to these models (the `route_members` of `auto`, as of 2026-12-10, from `GET /v1/catalog`):
 
-| Priority | Model | Model ID | Context | Input (per 1M) | Output (per 1M) |
-| :------- | :---- | :------- | :------ | :------------- | :-------------- |
-| 1 | Gemini 4 Hydrogen | `gemini-4-hydrogen` | 1.05M | $1.50 | $7.50 |
-| 2 | GPT-6 Luna | `gpt-6-luna` | 1.05M | $0.095 | $0.475 |
-| 3 | Gemini 3.8 Flash | `gemini-3.8-flash` | 1M | $0.75 | $3.75 |
-| 4 | Qwen 3.8 Max | `qwen3.8-max` | 1M | $1.70 | $5.10 |
-| 5 | DeepSeek V4.1 Flash 1017 | `deepseek-v4.1-flash-1017` | 1.05M | $0.20 | $0.60 |
+| Model | Model ID | Context | Input (per 1M) | Output (per 1M) |
+| :---- | :------- | :------ | :------------- | :-------------- |
+| Gemini 4 Hydrogen | `gemini-4-hydrogen` | 1.05M | $1.50 | $7.50 |
+| GPT-6 Luna | `gpt-6-luna` | 1.05M | $0.095 | $0.475 |
+| Gemini 3.8 Flash | `gemini-3.8-flash` | 1M | $0.75 | $3.75 |
+| Qwen 3.8 Max | `qwen3.8-max` | 1M | $1.70 | $5.10 |
+| DeepSeek V4.1 Flash 1017 | `deepseek-v4.1-flash-1017` | 1.05M | $0.20 | $0.60 |
 
-*Note: Simple and Medium tier requests remain on the in-house self-hosted model (`dos`) to optimize speed and cost.*
+*Note: Simple and Medium tier requests remain on `dos` to optimize speed and cost.*
 
 ---
 
@@ -33,12 +33,12 @@ When a request needs advanced multi-step reasoning, complex coding, or agent loo
 
 ### Curated Platform Models & In-House Cluster (`dos`)
 
-`dos` is DOS.AI's curated meta-model and intelligent execution endpoint, pre-tuned for DOSClaw agent workflows, ReAct loops, and native tool-calling with zero markup. Requests sent to `model: "dos"` default to the self-hosted Singapore GPU cluster (`qwen3.8-27b` at **$0.07** input / **$0.50** output per 1M tokens).
+`dos` is DOS.AI's curated meta-model and intelligent execution endpoint, pre-tuned for DOSClaw agent workflows, ReAct loops, and native tool-calling. It is priced at **$0.07** input / **$0.50** output per 1M tokens and served from a curated pool of selected models (`qwen3.8-27b`, `gpt-6-luna`, `gemini-3.8-flash`, `deepseek-v4.1-flash`).
 
 Other models can be called directly by their model ID at their own rate; see the catalog below.
 
 #### High-Availability & Circuit Breakers
-Requests to `model: "dos"` execute on the in-house Singapore GPU cluster with automatic multi-provider circuit breaker failover defined in the Supabase catalog, so requests keep working during upstream provider maintenance.
+Requests to `model: "dos"` have automatic multi-provider circuit breaker failover defined in the catalog, so requests keep working during upstream provider maintenance.
 
 ---
 
@@ -107,10 +107,10 @@ OpenAI's latest cost-efficient frontier reasoning model. Features state-of-the-a
 - **Model ID**: `gpt-6-luna`
 
 ### DOS Curated Meta-Model (`dos`)
-DOS.AI's curated meta-model pre-tuned for DOSClaw agent workflows, ReAct loops, and low-latency execution. Served from our in-house Singapore GPU cluster (sub-250ms TTFT) with unified zero-markup billing.
+DOS.AI's curated meta-model pre-tuned for DOSClaw agent workflows, ReAct loops, and low-latency execution. Priced at $0.07 input / $0.50 output per 1M tokens.
 
 - **Best for**: Agent turn executions, customer support, fast interactive chat, CJK bilingual tasks
-- **Strengths**: Sub-250ms TTFT, 256K context, automatic catalog circuit breakers
+- **Strengths**: 256K context, automatic catalog circuit breakers
 - **Model ID**: `dos`
 
 ### Gemini 3.8 Flash
@@ -134,7 +134,7 @@ Meta Superintelligence Labs' flagship natively multimodal family built for visua
 | Use Case | Recommended Model | Why |
 | :------- | :---------------- | :-- |
 | **Let DOS AI decide** | `auto` | Smart Router dynamically matches task complexity and cost |
-| **Fastest agent execution & lowest latency** | `dos` | Self-hosted 27B dense cluster in Singapore, sub-250ms TTFT |
+| **Fastest agent execution & lowest latency** | `dos` | Curated low-cost model for agent loops ($0.07 / $0.50 per 1M) |
 | **Ultra-low cost frontier reasoning** | `gpt-6-luna` | From $0.095 / $0.475 per million tokens with 1.05M context |
 | **Sub-second large document analysis** | `gemini-3.8-flash` | 1M context window, Google Cloud high-throughput backend |
 | **UI/UX design & front-end code generation** | `muse-wonder-1.0` | Meta's specialized design & creative coding model |

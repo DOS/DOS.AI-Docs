@@ -95,7 +95,7 @@ POST https://api.dos.ai/v1/audio/generations
 
 Generates music from a text prompt and/or lyrics. This call is **synchronous** and typically takes 30-60 seconds.
 
-> **Currently unavailable.** The upstream music provider no longer accepts new accounts, so this endpoint returns an error. This page will be updated when a replacement model is live; check [dos.ai/models](https://dos.ai/models) for available audio models.
+> **Currently unavailable.** No music generation model is currently served, so this endpoint returns an error. The request and response shapes below are kept for reference; check [dos.ai/models](https://dos.ai/models) for available models.
 
 #### Request Body
 
@@ -103,7 +103,7 @@ Generates music from a text prompt and/or lyrics. This call is **synchronous** a
 | --------- | ---- | -------- | ------- | ----------- |
 | `prompt` | string | Yes* | - | Description / style of the music. |
 | `lyrics` | string | Yes* | - | Lyrics for the song. |
-| `model` | string | No | `minimax-music-2.5` | Audio model ID. |
+| `model` | string | No | - | Audio model ID (no model is currently served). |
 | `duration` | integer | No | 180 | Target length in seconds. |
 | `instrumental` | boolean | No | false | Generate an instrumental track (no vocals). |
 
@@ -115,7 +115,7 @@ Generates music from a text prompt and/or lyrics. This call is **synchronous** a
 {
   "id": "trace-xyz789",
   "created": 1718000000,
-  "model": "minimax-music-2.5",
+  "model": "<audio-model-id>",
   "provider": "minimax",
   "data": [
     { "url": "https://.../music.mp3", "duration": 30.0 }

@@ -686,7 +686,7 @@ components:
           example: deepseek
         context_length:
           type: integer
-          example: 131072
+          example: 1048576
         pricing:
           $ref: '#/components/schemas/ModelPricing'
 
@@ -699,11 +699,11 @@ components:
         prompt:
           type: string
           description: Price per prompt token in USD as a string (OpenRouter format).
-          example: "0.00000014"
+          example: "0.00000021"
         completion:
           type: string
           description: Price per completion token in USD as a string (OpenRouter format).
-          example: "0.00000028"
+          example: "0.00000084"
         request:
           type: string
           description: Fixed price per request in USD if applicable.

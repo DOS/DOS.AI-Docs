@@ -329,7 +329,7 @@ def chat_with_retry(payload, max_retries=3):
 
 | Model ID | Description |
 |----------|-------------|
-| `dos` | DOS in-house model (Qwen 3.8 27B) -- fast, efficient, recommended for most tasks. |
+| `dos` | DOS curated model -- fast, efficient, recommended for most tasks. |
 | `auto` | Smart Router -- picks a model for each request. |
 
 Check the [Models](../api-reference/models.md) endpoint for the current list of available models.

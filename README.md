@@ -78,13 +78,13 @@ Safety and threat intelligence engine with AI detection capabilities.
 | Model ID | Model | Context | Pricing (as of 2026-12-10) |
 | --- | --- | --- | --- |
 | `auto` | Smart routing (auto-select) | varies | Rate of the model that serves the request |
-| `dos` | DOS (in-house, Qwen 3.8 27B on the Singapore cluster) | 256K | $0.07 in / $0.50 out per 1M |
+| `dos` | DOS curated model | 256K | $0.07 in / $0.50 out per 1M |
 | `gpt-6-luna` | GPT-6 Luna | 1.05M | $0.095 in / $0.475 out per 1M |
 | `gemini-3.8-flash` | Gemini 3.8 Flash | 1M | $0.75 in / $3.75 out per 1M |
 | `deepseek-v4.1-flash` | DeepSeek V4.1 Flash | 1.05M | $0.21 in / $0.84 out per 1M |
 | `qwen3.8-max` | Qwen 3.8 Max | 1M | $1.70 in / $5.10 out per 1M |
 | `claude-sonnet-5-5` | Claude Sonnet 5.5 | 1M | $2.00 in / $10.00 out per 1M |
-| `llama-3.3-70b` | Llama 3.3 70B | 23K | $0.293 in / $2.253 out per 1M |
+| `llama-3.3-70b` | Llama 3.3 70B | 24K | $0.293 in / $2.253 out per 1M |
 
 Prices are from the Production catalog on 2026-12-10 and may change. See [dos.ai/models](https://dos.ai/models) for every model and its current price, or call the [catalog endpoint](https://api.dos.ai/v1/catalog).
 

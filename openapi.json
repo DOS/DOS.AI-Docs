@@ -654,7 +654,7 @@
       "ModelObject": {
         "properties": {
           "context_length": {
-            "example": 131072,
+            "example": 1048576,
             "type": "integer"
           },
           "created": {
@@ -689,7 +689,7 @@
         "properties": {
           "completion": {
             "description": "Price per completion token in USD as a string (OpenRouter format).",
-            "example": "0.00000028",
+            "example": "0.00000084",
             "type": "string"
           },
           "image": {
@@ -699,7 +699,7 @@
           },
           "prompt": {
             "description": "Price per prompt token in USD as a string (OpenRouter format).",
-            "example": "0.00000014",
+            "example": "0.00000021",
             "type": "string"
           },
           "request": {
